@@ -1,0 +1,14 @@
+* {
+    box-sizing: border-box;
+}
+
+#container{
+    display: flex;
+    flex-wrap: wrap;
+    width: 160px;
+}
+
+#container>div{
+    width: 10px;
+    height: 10px;
+}
