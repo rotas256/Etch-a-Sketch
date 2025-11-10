@@ -6,6 +6,9 @@ function createGrid(){
         for( let j=0; j<length; j++) {
             const gridItem = document.createElement('div');
             container.appendChild(gridItem);
+            gridItem.addEventListener('mouseover', (e) => {
+                e.target.style.background = "gray";
+            });
         }
     }
 }
