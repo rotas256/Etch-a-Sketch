@@ -4,7 +4,17 @@ function etchASketch(){
     const newButton = document.querySelector('#new');
 
     function changeBackgroundColor(event){
-        event.target.style.background = "gray";
+        let targetItem = event.target;
+        function randomizeRGB(){
+            return "rgb("+Math.floor(Math.random() * 256)+","+Math.floor(Math.random() * 256)+","+Math.floor(Math.random() * 256)+")";
+        }
+        function imprementDarkens(currentOpacity){
+            if(Number(currentOpacity) == 1.0) return 1.0;
+            return  Number(currentOpacity) + 0.1;
+        }
+        targetItem.style.opacity = imprementDarkens(targetItem.style.opacity);
+        targetItem.style.background = randomizeRGB();
+
     }
 
     function createGrid(length){
