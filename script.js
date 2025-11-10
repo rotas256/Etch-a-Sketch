@@ -13,14 +13,13 @@ function etchASketch(){
         for( let i=0; i<length; i++ ){
             for( let j=0; j<length; j++) {
                 const gridItem = document.createElement('div');
-                gridItem.style.width = Math.floor(CONTAINER_WIDTH / length)+"px";
-                gridItem.style.height = Math.floor(CONTAINER_WIDTH / length)+"px";
+                gridItem.style.width = (CONTAINER_WIDTH / length)+"px";
+                gridItem.style.height = (CONTAINER_WIDTH / length)+"px";
                 container.appendChild(gridItem);
                 gridItem.addEventListener('mouseover', (e) => changeBackgroundColor(e));
             }
         }
     }
-    createGrid(16);
 
     function removeGrid(){
         while(container.firstChild){
@@ -29,15 +28,26 @@ function etchASketch(){
         }
     }
 
-    function newGrid(){
+    function refreshGrid(){
+        function inputLength(){
+            let length;
+            do{
+                length = Number(prompt("Input a number of squares per side(max:100): "));
+            }while( !(Number.isInteger(length) && length <= 100 && length >= 1) );
+            return length;
+        }
+
         removeGrid();
-        createGrid(16);
+        let length = inputLength();
+        createGrid(length);
     }
 
     newButton.addEventListener('click',(e) =>{
         e.preventDefault();
-        newGrid();
+        refreshGrid();
     });
+
+    createGrid(16);
 }
 
 
