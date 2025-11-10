@@ -5,10 +5,7 @@
 #container{
     display: flex;
     flex-wrap: wrap;
-    width: 160px;
-}
-
-#container>div{
-    width: 10px;
-    height: 10px;
+    width: 962px;
+    height: 962px;
+    border: solid 1px #000;
 }
